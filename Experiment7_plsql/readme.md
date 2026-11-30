@@ -49,9 +49,8 @@ END;
 
 **Expected output**
 
-```text
-Greater number is: 80
-```
+<img width="228" height="177" alt="image" src="https://github.com/user-attachments/assets/2f580481-6162-4e6d-829e-a9a7b933ddf0" />
+
 
 ### 2. Sum of the First N Natural Numbers
 
@@ -77,9 +76,8 @@ END;
 
 **Expected output**
 
-```text
-Sum of first 10 natural numbers is: 55
-```
+<img width="328" height="185" alt="image" src="https://github.com/user-attachments/assets/c260839b-ebd7-4c9b-9203-cfb744bd1f46" />
+
 
 ### 3. Fibonacci Series
 
@@ -112,10 +110,8 @@ END;
 
 **Expected output**
 
-```text
-n = 7
-Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
-```
+<img width="323" height="161" alt="image" src="https://github.com/user-attachments/assets/8a44c786-fad2-44e3-8048-34a3425469ba" />
+
 
 ### 4. Reverse a Number
 
@@ -140,10 +136,8 @@ END;
 
 **Expected output**
 
-```text
-n = 1535
-Reversed number is 5351
-```
+<img width="342" height="126" alt="image" src="https://github.com/user-attachments/assets/0fbeae79-4762-493c-8efb-19c6fd1e73a8" />
+
 
 ### 5. Largest of Three Numbers
 
@@ -172,7 +166,5 @@ END;
 
 **Expected output**
 
-```text
-a = 10, b = 9, c = 15
-Largest of three numbers is 15
-```
+<img width="332" height="115" alt="image" src="https://github.com/user-attachments/assets/c73722a4-c053-4064-a2d8-5ad17b932666" />
+
