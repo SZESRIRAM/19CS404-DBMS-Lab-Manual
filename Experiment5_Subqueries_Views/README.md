@@ -38,47 +38,58 @@ DROP VIEW view_name;
 
 **Question 1**
 --
-<img width="613" height="653" alt="image" src="https://github.com/user-attachments/assets/0b636976-44fc-47e8-8d07-bc651205f13e" />
+<img width="1183" height="593" alt="image" src="https://github.com/user-attachments/assets/a86334ff-f737-4d04-9f1d-c0f2561b7425" />
+
 
 
 ```sql
-SELECT DATE(AppointmentDateTime) as AppointmentDate, COUNT(*) AS TotalAppointments
-FROM Appointments
-GROUP BY DATE(AppointmentDateTime);
+SELECT * FROM Employee
+WHERE age < (
+    SELECT AVG(age) FROM Employee
+    WHERE income > 1000000
+);
 ```
 
 **Output:**
 
-<img width="777" height="632" alt="image" src="https://github.com/user-attachments/assets/75ccfd98-930f-4d56-a6ad-c135ad2c35f6" />
+<img width="1256" height="425" alt="image" src="https://github.com/user-attachments/assets/01cd4b66-2380-4e3c-9ab2-4e1b6af13f72" />
+
 
 
 **Question 2**
 ---
-<img width="993" height="658" alt="image" src="https://github.com/user-attachments/assets/a582d309-85dd-4a20-9640-148e2390b994" />
+<img width="1225" height="512" alt="image" src="https://github.com/user-attachments/assets/00826346-edad-41ad-b23f-d5376c021043" />
+
 
 
 ```sql
-SELECT Medication, ROUND(AVG(CAST(Dosage AS REAL)),1) AS AvgDosage
-FROM Prescriptions
-GROUP BY Medication
-ORDER BY Medication;
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE salesman_id IN (
+    SELECT salesman_id FROM salesman
+    WHERE city = 'New York'
+);
 ```
 
 **Output:**
 
-<img width="707" height="740" alt="image" src="https://github.com/user-attachments/assets/b45247ef-4171-4c46-8234-b25cb0e6b00c" />
+<img width="1255" height="447" alt="image" src="https://github.com/user-attachments/assets/d316dc5c-593c-4c38-98c7-6059793e5bf9" />
+
 
 
 **Question 3**
 ---
-<img width="1015" height="682" alt="image" src="https://github.com/user-attachments/assets/5e7a5c28-9384-44ba-ada8-79a0c967d622" />
+<img width="1017" height="522" alt="image" src="https://github.com/user-attachments/assets/5d635683-2352-468d-9d55-a1f968944c8b" />
+
 
 
 ```sql
-SELECT InsuranceCompany,ROUND(AVG(EndDate - StartDate),1) AS AvgCoverageDurationDays
-FROM Insurance
-GROUP BY InsuranceCompany
-ORDER BY InsuranceCompany;
+SELECT * FROM customer
+WHERE customer_id = (
+    SELECT salesman_id - 2001
+    FROM salesman
+    WHERE name = 'Mc Lyon'
+);
 ```
 
 **Output:**
@@ -88,48 +99,56 @@ ORDER BY InsuranceCompany;
 
 **Question 4**
 ---
-<img width="701" height="450" alt="image" src="https://github.com/user-attachments/assets/c66dc9cb-b500-4e39-83e6-f25bddeae144" />
+<img width="1102" height="536" alt="image" src="https://github.com/user-attachments/assets/0e8f7ed1-9e7d-465e-9a33-9ef53fe261ad" />
+
 
 
 ```sql
-SELECT SUM(income) as total_income
-FROM employee
-WHERE age >= 40;
+SELECT * FROM customer
+WHERE city != (
+    SELECT city FROM customer
+    WHERE id = (SELECT MAX(id) FROM customer)
+);
 ```
 
 **Output:**
 
-<img width="411" height="326" alt="image" src="https://github.com/user-attachments/assets/4f97de14-5222-46e0-9f8d-8aacd43c52bf" />
+<img width="1230" height="417" alt="image" src="https://github.com/user-attachments/assets/d865b7f6-49e7-4733-9575-0e5676758480" />
+
 
 
 **Question 5**
 ---
-<img width="986" height="481" alt="image" src="https://github.com/user-attachments/assets/a35e6e8e-7daf-4056-885b-75ba73a5e12b" />
+<img width="971" height="677" alt="image" src="https://github.com/user-attachments/assets/9637ccd8-5eeb-4091-9767-3ccbe60b07d3" />
+
 
 
 ```sql
-SELECT COUNT(city) as COUNT
-FROM customer
-WHERE city <> 'Noida';
+SELECT * FROM CUSTOMERS
+WHERE SALARY > 4500;
 ```
 
 **Output:**
-<img width="391" height="315" alt="image" src="https://github.com/user-attachments/assets/371a8996-fb63-4480-ab63-5e7efc55daad" />
+<img width="1211" height="422" alt="image" src="https://github.com/user-attachments/assets/ae0c4205-285a-423d-a4b6-f8450d785090" />
+
 
 **Question 6**
 ---
-<img width="808" height="523" alt="image" src="https://github.com/user-attachments/assets/98aa527d-8a39-4da7-bf9b-41625e8a3bfb" />
+<img width="1142" height="532" alt="image" src="https://github.com/user-attachments/assets/8f8b55b8-dbfd-444e-9d17-5e25505ae206" />
+
 
 
 ```sql
-SELECT SUM(inventory) as total
-FROM fruits
-WHERE unit = 'LB';
+SELECT name, city FROM customer
+WHERE city IN (
+    SELECT city FROM customer
+    WHERE id IN (3, 7)
+);
 ```
 
 **Output:**
+<img width="651" height="422" alt="image" src="https://github.com/user-attachments/assets/5abcb608-be67-479a-8547-cef092b91bbd" />
 
-<img width="405" height="310" alt="image" src="https://github.com/user-attachments/assets/2493694f-4072-43bd-ae70-287bef4c9ca3" />
 
 
 **Question 7**
