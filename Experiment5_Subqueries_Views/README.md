@@ -157,68 +157,73 @@ WHERE city IN (
 
 
 ```sql
-SELECT COUNT(DISTINCT salesman_id) as COUNT
-FROM orders;
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE salesman_id IN (
+    SELECT salesman_id FROM salesman
+    WHERE city = 'New York'
+);
 ```
 
 **Output:**
-<img width="383" height="303" alt="image" src="https://github.com/user-attachments/assets/a2837bcf-753b-4833-8c95-319f987b4f13" />
+<img width="1270" height="496" alt="image" src="https://github.com/user-attachments/assets/05a5df94-b30a-48e3-8d16-77097eeffef9" />
+
 
 
 **Question 8**
 ---
-<img width="1203" height="455" alt="image" src="https://github.com/user-attachments/assets/f5b0f16f-0eaa-4495-8b4d-9888bb390986" />
+<img width="1240" height="621" alt="image" src="https://github.com/user-attachments/assets/b3ad84cc-8ad3-4568-9b2a-5e868a31f490" />
+
 
 
 ```sql
-SELECT jdate, AVG(workhour) as "AVG(workhour)"
-From employee1
-GROUP BY jdate
-HAVING AVG(workhour) < 10;
+SELECT * FROM Grades g
+WHERE grade = (
+    SELECT MAX(grade) FROM Grades
+    WHERE subject = g.subject
+);
 ```
 
 **Output:**
-<img width="665" height="313" alt="image" src="https://github.com/user-attachments/assets/14032f04-eb60-49a3-a189-525a4b4b9a74" />
+<img width="1252" height="382" alt="image" src="https://github.com/user-attachments/assets/7f16ff03-6b2c-4467-a05f-7488b79f86c2" />
+
 
 
 **Question 9**
 ---
-<img width="1202" height="507" alt="image" src="https://github.com/user-attachments/assets/49d3fe42-98f5-4acc-b874-7ad37859625a" />
+
+
+<img width="1067" height="668" alt="image" src="https://github.com/user-attachments/assets/d3596af5-2f4a-4ee9-9a73-b52b0a7504d7" />
 
 
 ```sql
-SELECT p.category_id, p.product_name, p.price as Price
-FROM products p
-JOIN (
-    SELECT
-    category_id,MAX(price) as Price
-    FROM products
-    GROUP BY category_id
-    HAVING MAX(price) > 15
-)m
-ON p.category_id = m.category_id
-AND p.price = m.Price;
+SELECT * FROM CUSTOMERS
+WHERE SALARY < 2500;
 ```
 
 **Output:**
-<img width="852" height="382" alt="image" src="https://github.com/user-attachments/assets/74bbc01b-8ca5-4b38-8310-5099c6ac8cc3" />
+<img width="1202" height="450" alt="image" src="https://github.com/user-attachments/assets/56d981a3-a4c0-4890-9abb-aeee3954a18d" />
+
 
 
 **Question 10**
 ---
-<img width="1220" height="502" alt="image" src="https://github.com/user-attachments/assets/00ecc128-c578-46d4-bccd-8b1904b4d1a2" />
+<img width="1160" height="651" alt="image" src="https://github.com/user-attachments/assets/4cf93b3d-2f2c-48a3-9060-679dd172e77e" />
+
 
 
 ```sql
-SELECT age, AVG(income) AS "AVG(income)"
-FROM employee
-GROUP BY age
-HAVING AVG(income) BETWEEN 300000 AND 500000
+SELECT * FROM Employee
+WHERE age < (
+    SELECT AVG(age) FROM Employee
+    WHERE income > 250000
+);
 ```
 
 **Output:**
 
-<img width="627" height="328" alt="image" src="https://github.com/user-attachments/assets/f71f8189-b6fc-4651-b1e0-3922f4e7b8d5" />
+<img width="1252" height="515" alt="image" src="https://github.com/user-attachments/assets/5a68f4d7-c3b1-43b5-b3b0-aa99bd8ffc27" />
+
 
 
 
