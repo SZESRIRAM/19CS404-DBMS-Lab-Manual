@@ -137,14 +137,18 @@ CREATE TABLE contacts(
 
 **Output:**
 
-![Output2](output.png)
+<img width="1205" height="341" alt="image" src="https://github.com/user-attachments/assets/8a044b69-fdd4-43df-b4dc-323e0e433d6f" />
+
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+<img width="1127" height="250" alt="image" src="https://github.com/user-attachments/assets/ff652f25-9893-4b86-9d63-0605655ba8be" />
+
 
 ```sql
--- Paste your SQL code below for Question 3
+INSERT INTO Employee (EmployeeID,Name,Position,Department,Salary) VALUES (001,'Sarah Parker','Manager','HR',60000);
 ```
 
 **Output:**
@@ -153,87 +157,125 @@ CREATE TABLE contacts(
 
 **Question 4**
 ---
--- Paste Question 4 here
+<img width="1215" height="297" alt="image" src="https://github.com/user-attachments/assets/fe4382bd-a24a-4325-9edf-a6f2d39b0efe" />
+
 
 ```sql
--- Paste your SQL code below for Question 4
+ALTER TABLE Student_details ADD COLUMN Email VARCHAR(50);
+ALTER TABLE Student_details ADD COLUMN MARKS INT DEFAULT 0;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1207" height="237" alt="image" src="https://github.com/user-attachments/assets/2c1fe1b1-4f5e-4570-830c-f76f732f1f1a" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+<img width="1207" height="420" alt="image" src="https://github.com/user-attachments/assets/97d9e000-86cd-4ae2-8494-1e79e08d73d1" />
+
 
 ```sql
--- Paste your SQL code below for Question 5
+CREATE TABLE Products(
+    ProductID INTEGER PRIMARY KEY,
+    ProductName TEXT UNIQUE NOT NULL,
+    Price REAL CHECK (Price > 0),
+    StockQuantity INTEGER CHECK (StockQuantity >= 0)
+);
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1200" height="287" alt="image" src="https://github.com/user-attachments/assets/7e5e71b2-9218-4ad2-9d3a-ecd09d8fb468" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+<img width="1012" height="453" alt="image" src="https://github.com/user-attachments/assets/9774caf2-18ea-432c-8219-6ce53d46cc4e" />
+
 
 ```sql
--- Paste your SQL code below for Question 6
+CREATE TABLE item(
+    item_id TEXT PRIMARY KEY,
+    item_desc TEXT NOT NULL,
+    rate INTEGER NOT NULL,
+    icom_id TEXT,
+    FOREIGN KEY (icom_id) REFERENCES company(com_id)
+        ON UPDATE SET NULL
+        ON DELETE SET NULL
+    );
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1211" height="357" alt="image" src="https://github.com/user-attachments/assets/a0c8c645-719d-4721-99f7-569b20460dc2" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+<img width="902" height="455" alt="image" src="https://github.com/user-attachments/assets/8f95e4bc-f1b2-4b80-a338-76f7c608e0aa" />
+
 
 ```sql
--- Paste your SQL code below for Question 7
+INSERT INTO Student_details (RollNo,Name,Gender,Subject,MARKS) VALUES (202,'Ella King','F','Chemistry',87),(203,'James Bond','M','Literature',78)
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1193" height="262" alt="image" src="https://github.com/user-attachments/assets/ef648145-6ed3-4302-b1f1-095767a98cc5" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+<img width="676" height="343" alt="image" src="https://github.com/user-attachments/assets/a0ddfe8b-3f19-4718-85d0-7b136fef213a" />
+
 
 ```sql
--- Paste your SQL code below for Question 8
+INSERT INTO Employee SELECT * FROM Former_employees;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1196" height="268" alt="image" src="https://github.com/user-attachments/assets/777f3cf6-1e66-459c-af7b-800822e34d19" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+<img width="923" height="467" alt="image" src="https://github.com/user-attachments/assets/c4aba6f3-e57e-4ba4-b3c1-55aeacf9249c" />
+
 
 ```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE Employees(
+    EmployeeID INTEGER,
+    FirstName TEXT,
+    LastName TEXT,
+    HireDate DATE
+    );
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1212" height="320" alt="image" src="https://github.com/user-attachments/assets/4f4739b3-5acb-4d0d-ae2f-4feba54b9900" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+<img width="1227" height="393" alt="image" src="https://github.com/user-attachments/assets/29f8cfe0-eac6-4e46-939e-36536888560e" />
+
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE Invoices(
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    Amount REAL CHECK (Amount>0),
+    DueDate Date CHECK (DueDate > InvoiceDate),
+    OrderID INTEGER,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1192" height="285" alt="image" src="https://github.com/user-attachments/assets/17a2ab23-c0c5-460f-97f1-ea547982f87b" />
 
 
 ## RESULT
